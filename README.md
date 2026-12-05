@@ -5,13 +5,15 @@
 For Charles R. Greathouse IV’s conjecture 3a(n) ≤ 5(n+1) in the Formula section of OEIS A359506, revision 16 (12 January 2023), we refine agchua’s exact endpoint formula by classifying the shortest sequences attaining a(n), the least zero-XOR endpoint of a strictly increasing sequence starting at n ≥ 0. Projecting onto the high binary digits gives the endpoints and the equality cases n = 3·2^s − 1 with s ≥ 0. At a positive starter there is a unique shortest triple if n+1 is a power of two; otherwise there are exactly 2^ν₂(n+1) shortest quadruples. The endpoint formula also gives gap recurrences, total witness counts and identities for related sequences.
 
 - PDF: [frozen public file](paper.pdf)
+- DOI: [https://doi.org/10.5281/zenodo.24763402](https://doi.org/10.5281/zenodo.24763402)
+- Concept DOI: [https://doi.org/10.5281/zenodo.24763401](https://doi.org/10.5281/zenodo.24763401)
 - License: CC-BY-4.0
 - Version: 2
 - Mathesis record: [greathouse-a359506](https://mathesis-omega-research.apps.chrono-ai.fun/papers/greathouse-a359506?version=2)
 
 ## How to cite
 
-Haobo Ma, Wenlin Zhang (2026). Shortest zero-XOR witnesses for Greathouse's bound: refining agchua's exact endpoints. Mathesis, version 2. https://mathesis-omega-research.apps.chrono-ai.fun/papers/greathouse-a359506?version=2
+Haobo Ma, Wenlin Zhang (2026). Shortest zero-XOR witnesses for Greathouse's bound: refining agchua's exact endpoints. Mathesis, version 2. https://doi.org/10.5281/zenodo.24763402
 
 ## Statement progress
 
