@@ -1,0 +1,66 @@
+{
+  "files": {
+    "pdf": {
+      "bytes": 74911,
+      "matches_public": true,
+      "path": "paper.pdf",
+      "public_sha256": "82491f4bf10e4488f38424c7bd13289dac4d27f0211ab88072bed0b2d5680bb1",
+      "sha256": "82491f4bf10e4488f38424c7bd13289dac4d27f0211ab88072bed0b2d5680bb1"
+    },
+    "source": {
+      "bytes": 8685,
+      "matches_public": true,
+      "path": "source.archive",
+      "public_sha256": "07de14d951ecef8bcd5b528e26a2ac7e3c26721d61192812088a12d5e8e3a951",
+      "sha256": "07de14d951ecef8bcd5b528e26a2ac7e3c26721d61192812088a12d5e8e3a951"
+    }
+  },
+  "source_identity": "Mathesis public projection",
+  "work": {
+    "abstract_text": "For Charles R. Greathouse IV’s conjecture 3a(n) ≤ 5(n+1) in the Formula section of OEIS A359506, revision 16 (12 January 2023), we refine agchua’s exact endpoint formula by classifying the shortest sequences attaining a(n), the least zero-XOR endpoint of a strictly increasing sequence starting at n ≥ 0. Projecting onto the high binary digits gives the endpoints and the equality cases n = 3·2^s − 1 with s ≥ 0. At a positive starter there is a unique shortest triple if n+1 is a power of two; otherwise there are exactly 2^ν₂(n+1) shortest quadruples. The endpoint formula also gives gap recurrences, total witness counts and identities for related sequences.",
+    "authors": [
+      {
+        "affiliation": "ChronoAI Pte Ltd, Singapore",
+        "name": "Haobo Ma"
+      },
+      {
+        "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+        "name": "Wenlin Zhang"
+      }
+    ],
+    "concept_doi": null,
+    "current_version": 2,
+    "doi": null,
+    "kind": "note",
+    "lean_source": null,
+    "license": "CC-BY-4.0",
+    "msc": [],
+    "pdf": {
+      "bytes": 74911,
+      "sha256": "82491f4bf10e4488f38424c7bd13289dac4d27f0211ab88072bed0b2d5680bb1",
+      "url": "/api/v1/collected-papers/greathouse-a359506/files/pdf?version=2"
+    },
+    "previous_version": null,
+    "publication": "public",
+    "published_on": "2026-12-05T12:04:14.363915164Z",
+    "record": "greathouse-a359506",
+    "repository_name": "10.5281-zenodo.24763401-shortest-zero-xor-witnesses-for-greathouse-s-bound-refining-agchua-s-exact",
+    "source": {
+      "bytes": 8685,
+      "sha256": "07de14d951ecef8bcd5b528e26a2ac7e3c26721d61192812088a12d5e8e3a951",
+      "url": "/api/v1/collected-papers/greathouse-a359506/files/source?version=2"
+    },
+    "title": "Shortest zero-XOR witnesses for Greathouse's bound: refining agchua's exact endpoints",
+    "versions": [
+      {
+        "changelog": null,
+        "previous_version": null,
+        "published_on": "2026-12-05T12:04:14.363915164Z",
+        "revision": "2",
+        "version": 2,
+        "version_label": null
+      }
+    ],
+    "work": "greathouse-a359506"
+  }
+}

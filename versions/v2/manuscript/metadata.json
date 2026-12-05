@@ -1,0 +1,23 @@
+{
+  "id": "greathouse-a359506",
+  "revision": 2,
+  "problem_ids": [
+    "greathouse-a359506"
+  ],
+  "topic": "Greathouse's upper bound for the least endpoints of increasing zero-XOR sequences",
+  "title": "Shortest zero-XOR witnesses for Greathouse's bound: refining agchua's exact endpoints",
+  "creators": [
+    {
+      "name": "Haobo Ma",
+      "affiliation": "ChronoAI Pte Ltd, Singapore"
+    },
+    {
+      "name": "Wenlin Zhang",
+      "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore"
+    }
+  ],
+  "abstract": "For Charles R. Greathouse IV’s conjecture 3a(n) ≤ 5(n+1) in the Formula section of OEIS A359506, revision 16 (12 January 2023), we refine agchua’s exact endpoint formula by classifying the shortest sequences attaining a(n), the least zero-XOR endpoint of a strictly increasing sequence starting at n ≥ 0. Projecting onto the high binary digits gives the endpoints and the equality cases n = 3·2^s − 1 with s ≥ 0. At a positive starter there is a unique shortest triple if n+1 is a power of two; otherwise there are exactly 2^ν₂(n+1) shortest quadruples. The endpoint formula also gives gap recurrences, total witness counts and identities for related sequences.",
+  "summary": "Lean declarations cover existence, global minimality, the bound and both positive exact-minimum families. Written proofs cover equality, shortest witnesses, gap recurrences, exact subset counts and related sequence identities. Finite checks compare endpoints, total counts and shortest-witness lengths and counts for 0 ≤ n ≤ 512 and verify the published endpoint table for 0 ≤ n ≤ 65537.",
+  "license": "cc-by-4.0",
+  "evidence_url": "https://raw.githubusercontent.com/the-omega-institute/trureturing/d9193f3ab956aab93222e42d03f94aac3d1f5bc0/D5/S3/Arith/Additive/GreathouseA359506XorBound.lean"
+}

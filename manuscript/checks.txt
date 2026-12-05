@@ -1,0 +1,2 @@
+Least endpoints, subset counts, and shortest lengths and counts agree for n = 0..512.
+Least-endpoint and positive-gap formulas agree with OEIS A359506 for n = 0..65537 (gap for n > 0).

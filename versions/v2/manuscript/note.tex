@@ -1,0 +1,257 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Shortest zero-XOR witnesses for Greathouse's bound: refining agchua's exact endpoints},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Bitwise XOR and integer sequences; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Shortest zero-XOR witnesses for Greathouse's bound: refining agchua's exact endpoints}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore\\[4pt]
+\and Wenlin Zhang\\\small National University of Singapore;\\\small ChronoAI Pte Ltd, Singapore}
+\date{2 December 2026}
+\newcommand{\xor}{\mathbin{\oplus}}
+\newcommand{\val}{\nu_2}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+For Charles R. Greathouse IV's conjecture $3a(n)\le5(n+1)$ in the Formula
+section of OEIS A359506, revision 16 (12 January 2023), we refine agchua's exact endpoint
+formula by classifying the shortest sequences attaining $a(n)$, the least
+zero-XOR endpoint of a strictly increasing sequence starting at $n\ge0$.
+Projecting onto the high binary digits gives the endpoints and the equality
+cases $n=3\cdot2^s-1$ with $s\ge0$. At a positive starter there is a unique
+shortest triple if $n+1$ is a power of two; otherwise there are exactly
+$2^{\nu_2(n+1)}$ shortest quadruples. The endpoint formula also gives gap
+recurrences, total witness counts and identities for related sequences.
+\end{abstract}
+
+\section{Least endpoints}
+Write $\xor$ for bitwise exclusive OR on nonnegative integers. Let $a(n)$
+be the least last term of a nonempty finite list $n=b_1<\cdots<b_t$
+with $b_1\xor\cdots\xor b_t=0$, as in Peter Kagey's sequence
+A359506~\cite{a359506}. Kagey's earlier note~\cite[Theorem~1]{kagey}
+uses symmetric difference to give the inverse relation with greatest
+starters. The estimate conjectured by Greathouse concerns the size of the
+endpoints. To find them, we compare the high binary digits of the starter
+and the possible subsequent terms.
+G\'omez Calder\'on's gap-exponent formula in A359508~\cite{a359508}
+already specifies the endpoints for $n\ge4$; Section~3 derives that formula
+from the two endpoint families below.
+The separate Left to Solve formalizations credited to \texttt{agchua}
+give the same exact endpoints in the proof of the bound~\cite{lts-bound}
+and establish the gap form~\cite{lts-gap,lts-exponent}.
+The endpoint proof below leads to a classification of shortest witnesses;
+for the total count, see also the interval formulation in~\cite{lts-count}.
+
+\begin{theorem}\label{thm:main}
+The minimum exists for every $n\ge0$, and $a(0)=0$. For $n>0$, write
+$n+1=qu$ with $q=2^s$, $s\ge0$, and $u$ odd. Then
+\[
+a(n)=\begin{cases}
+q(u+2), &u\ge3,\\[2pt]
+3q/2, &u=1.
+\end{cases}
+\]
+In particular $3a(n)\le5(n+1)$, with equality precisely at the positive
+starters for which $u=3$.
+\end{theorem}
+
+\begin{proof}
+For $n=0$, use the singleton $(0)$. For any power of two $Q$, the map
+$x\mapsto\lfloor x/Q\rfloor$ commutes with XOR: it discards the low binary
+digits. More precisely, for $0\le r,t<Q$,
+\[
+(Qv+r)\xor(Qw+t)=Q(v\xor w)+(r\xor t).
+\]
+
+Suppose $u\ge3$. Use the increasing list
+\[
+qu-1,\quad q(u+1)-1,\quad q(u+1),\quad q(u+2).
+\]
+The first pair has the same low digits and quotients $u-1,u$;
+the second pair has low digits zero and quotients $u+1,u+2$.
+Each pair is an even quotient followed by its successor, so each pair
+has XOR $q$. Conversely, if a list ended before $q(u+2)$, all terms after
+the starter would have quotients $u$ or $u+1$ on division by $q$.
+Their XOR can only be $0,u,u+1$, or $u\xor(u+1)$.
+None equals the starter's quotient $u-1$: it is positive, smaller than
+$u$ and $u+1$, and even, whereas $u\xor(u+1)$ is odd.
+
+Suppose $u=1$, and write $q=2h$, with $h$ a power of two since $n>0$.
+Use $(2h-1,3h-1,3h)$. The first two terms have the same low digits
+and quotients $1,2$ on division by $h$, so their XOR is $3h$.
+An earlier endpoint would put all terms after the starter in $[2h,3h)$;
+their quotients have XOR either $0$ or $2$, not the needed $1$.
+
+For $u\ge3$, the ratio $a(n)/(n+1)=1+2/u$ is at most $5/3$, with
+equality exactly for $u=3$. For $u=1$ the ratio is $3/2$, and at $n=0$
+it is zero.
+\end{proof}
+
+\begin{corollary}[Shortest witnesses]\label{cor:short}
+The singleton $(0)$ is the only list attaining $a(0)$. For $n>0$ write
+$n+1=qu$ as in Theorem~\ref{thm:main}. If $u=1$ and $h=q/2$, every
+list attaining $a(n)$ has odd length and its unique shortest list is
+$(2h-1,3h-1,3h)$. If $u\ge3$, every list attaining $a(n)$ has even
+length and the shortest lists are exactly the $q$ quadruples
+\[
+\bigl(qu-1,\;qu+r,\;q(u+1)+(q-1-r),\;q(u+2)\bigr),
+\qquad 0\le r<q.
+\]
+\end{corollary}
+\begin{proof}
+In the odd-cofactor case the final quotient $u+2$ is compulsory, and the
+starter has quotient $u-1$. Since $(u-1)\xor(u+2)=u\xor(u+1)$ and $u,u+1$
+are distinct and nonzero, the numbers of terms chosen in the $u$ and
+$u+1$ blocks must both be odd. Hence the length is even and at least four.
+With one term from each block, the low digits of those terms must have XOR
+$q-1$. Complementing the $\log_2 q$ low bits of $r$ gives exactly $q-1-r$.
+In the power-of-two case the starter and ender have quotients $1$ and $3$
+on division by $h$; all interior terms have quotient $2$. The number of
+interior terms must be odd. If there is just one, its low digits must
+equal the starter's low digits $h-1$. This gives the unique triple.
+\end{proof}
+
+\section{Gaps, exponents and counts}
+Theorem~\ref{thm:main} gives Greathouse's other formulas in A359506:
+$a(n)\ge n+3$ for $n>1$, and $a(4k)=4k+3$ for $k>0$.
+Indeed, the gap is $2q+1$ for $u\ge3$ and $q/2+1$ for $u=1$;
+in the second case $n>1$ implies $q/2\ge2$, while $n=4k>0$ gives $q=1$.
+The positive-index restriction in the current formula $a(4k)=4k+3$
+is necessary, since $a(0)=0$.
+
+\begin{corollary}\label{cor:gap}
+For $n>0$, $a(n)-n=2^{E(n)}+1$, where
+\[
+E(n)=\begin{cases}
+\val(n+1)+1,& n+1\text{ not a power of two},\\
+\val(n+1)-1,& n+1\text{ a power of two}.
+\end{cases}
+\]
+Here $\val(x)$ is the exponent of $2$ in a positive integer $x$. For $k>0$,
+\[
+E(4k)=E(4k+2)=1,\qquad E(4k+1)=2,\qquad E(4k+3)=E(k)+2.
+\]
+\end{corollary}
+\begin{proof}
+The two gaps above give the exponent formula, settling the conjecture in
+A359507~\cite{a359507} and the repeated assertion in A359508~\cite{a359508}.
+The first and third residue classes have odd $n+1\ge5$. The second has
+$n+1=2(2k+1)$ with $2k+1>1$. In the fourth, $n+1=4(k+1)$ has the
+same odd part as $k+1$ and valuation two larger. These are the four
+conjectured recurrences in the Formula section of A359508. The initial
+values are $E(1)=0$, $E(2)=1$, and $E(3)=1$.
+\end{proof}
+
+\begin{corollary}\label{cor:count}
+For $n>0$, the number of subsets of $[n,a(n)]\cap\mathbb Z$ containing $n$
+with XOR zero equals $2^{\,2^{E(n)}-E(n)-1}$, proving the conjecture in
+A359509~\cite{a359509}. At $n=0$ the count is one.
+\end{corollary}
+\begin{proof}
+Let $d=a(n)-n$ and identify nonnegative integers with their vectors of
+bits over the two-element field. The $d$ tail terms are the columns of
+the linear XOR map on subset indicators. The fibre at the vector $n$
+is nonempty by Theorem~\ref{thm:main}, so its size is $2^{d-R}$, where
+$R$ is the column rank.
+
+In the case $u\ge3$, the tail consists of two full blocks of length $q$
+and the first term of a third block, with quotients $u,u+1,u+2$.
+A full block spans the entire $s$-dimensional space of low digits via
+differences of terms with the same quotient. The three projected
+columns are independent: they are distinct and nonzero, and
+$(u+1)\xor(u+2)=1\ne u$. Thus $R=s+3=E(n)+2$.
+In the power-of-two case, the tail consists of a full block of length
+$h=q/2$ and the first term of the next block; the quotients $2,3$ are
+independent and the low digits have dimension $\val(h)=E(n)$.
+Again $R=E(n)+2$. Using $d=2^{E(n)}+1$ gives the asserted count;
+$2^e-e-1$ is A000295$(e)$~\cite{a000295}.
+\end{proof}
+
+\section{Related sequence identities}
+The theorem also gives the inverse explicitly on the nonpowers of two.
+For a positive nonpower $m=Qv$, with $Q$ a power of two and $v$ odd, its
+unique preimage is $2Q-1$ if $v=3$, and $Q(v-2)-1$ if $v\ge5$; zero
+has preimage zero. This preimage is the greatest starter at $m$, as in
+Kagey's inverse argument~\cite{kagey}: a list with a larger starter and
+the same endpoint would cancel that endpoint on taking symmetric
+difference, leaving a zero-XOR list starting at the smaller starter and
+ending earlier. This gives the formula A378212$(a(n))=n$~\cite{a378212}.
+
+The identity $E(n)=|\mathrm{A378218}(n+1)|$ noted in A359508 and
+A378218~\cite{a378218} holds for every $n>0$. Let $f$ denote
+A345182~\cite{a345182}, let $\delta_d$ be the indicator of the integer $d$,
+and let $\mathbf 1$ be the constant-one function on positive integers.
+Write $*$ for Dirichlet convolution:
+\[
+(g*h)(x)=\sum_{d\mid x}g(d)h(x/d).
+\]
+The defining proper-divisor recurrence, together with $f(1)=1$ and
+$f(2)=0$, gives $f*(2\delta_1-\mathbf 1)=\delta_1-\delta_2$.
+The inverse of $\delta_1-\delta_2$ is the indicator $P$ of powers of two,
+since $P-\delta_2*P=\delta_1$. Hence the Dirichlet inverse of $f$ is
+$(2\delta_1-\mathbf 1)*P$. Its value at $x$ is $2P(x)-(1+\val(x))$.
+For $x=n+1\ge2$ the absolute value is exactly $E(n)$.
+
+Alan Michael G\'omez Calder\'on's valuation formula in the Formula section
+of A359508 is equivalent to the same corollary. For $x=n+1\ge5$, let
+$B$ and $C$ be the largest powers of two not exceeding $x/3$ and
+$(x+1)/3$, respectively. The argument of the valuation in that formula
+is $T=((x+1)\bmod B)+C-1$, where the remainder is in $[0,B-1]$.
+Since $B\mid C$, we have $T\equiv x\pmod B$. Thus if $B\nmid x$,
+$T$ and $x$ have the same valuation and $x$ is not a power of two.
+If $B\mid x$ and $B\ge2$, then $x$ is one of $3B,4B,5B$ and $C=B$,
+so $T=B$. In all three cases $E(n)=\val(B)+1$: the odd cofactors for
+$3B,5B$ give the first branch, and $4B$ gives the second. If $B=1$,
+then $x=5$ and $T=1$, giving $E(4)=1$. Hence $E(n)=\val(T)+1$ for $n\ge4$.
+
+\paragraph{Lean statements.}
+The pinned \href{https://raw.githubusercontent.com/the-omega-institute/trureturing/d9193f3ab956aab93222e42d03f94aac3d1f5bc0/D5/S3/Arith/Additive/GreathouseA359506XorBound.lean}{Lean source}
+declares \texttt{GreathouseA359506XorBound.result}, giving existence,
+global minimality and the bound for all natural starters. Its
+\texttt{regular\_least} and \texttt{power\_least} prove the two positive
+exact-minimum families; \texttt{bounded\_ender} gives the zero case in its
+proof. The equality classification, shortest witnesses, gap and count
+corollaries, and related-sequence identities have written proofs. The
+accompanying finite checks compare endpoints, counts and shortest lengths
+for $0\le n\le512$ and endpoints with the A359506 table for $0\le n\le65537$.
+
+\begin{thebibliography}{99}
+\bibitem{a359506} Peter Kagey, \emph{Least enders of increasing zero-XOR sequences},
+OEIS A359506 (2023), with Charles R. Greathouse IV's Formula entry in
+\href{https://oeis.org/history?seq=A359506\&start=20}{revision 16},
+12 January 2023. \url{https://oeis.org/A359506}.
+\bibitem{kagey} Peter Kagey, \emph{A proof that A359506 is a bijection from the nonnegative integers to the nonpowers of 2}, 12 January 2023,
+Theorem 1; the correction from least to greatest in the definition of $f$
+is recorded in the Links section of A359506.
+\url{https://oeis.org/A359506/a359506.pdf}.
+\bibitem{a359507} Peter Kagey, \emph{Least zero-XOR endpoint gaps}, OEIS A359507 (2023), Comments. \url{https://oeis.org/A359507}.
+\bibitem{a359508} Peter Kagey, \emph{Exponents of the least zero-XOR endpoint gaps minus one}, OEIS A359508 (2023), Comments and Formula. \url{https://oeis.org/A359508}.
+\bibitem{a359509} Peter Kagey, \emph{Counts of zero-XOR subsets at the least endpoint}, OEIS A359509 (2023), Formula. \url{https://oeis.org/A359509}.
+\bibitem{a000295} OEIS A000295, \emph{Eulerian numbers with one descent}, Formula. \url{https://oeis.org/A000295}.
+\bibitem{a378212} Peter Kagey and Antti Karttunen, \emph{Greatest starters at prescribed zero-XOR endpoints}, OEIS A378212 (2024), Formula. \url{https://oeis.org/A378212}.
+\bibitem{a378218} Antti Karttunen, \emph{Dirichlet inverse of A345182}, OEIS A378218 (2024), Formula. \url{https://oeis.org/A378218}.
+\bibitem{a345182} Ilya Gutkovskiy, \emph{Proper-divisor recurrence with initial values $1,0$}, OEIS A345182 (2021), definition. \url{https://oeis.org/A345182}.
+\bibitem{lts-bound} \texttt{agchua}, \emph{A359506}, Left to Solve, 28 November 2026, \texttt{OMA.S\_oeis\_a359506.main}. \url{https://lefttosolve.com/p/oeis-a359506}.
+\bibitem{lts-gap} \texttt{agchua}, \emph{A359507}, Left to Solve, 28 November 2026, \texttt{OMA.S\_oeis\_a359507.main}. \url{https://lefttosolve.com/p/oeis-a359507}.
+\bibitem{lts-exponent} \texttt{agchua}, \emph{A359508}, Left to Solve, 28 November 2026, \texttt{OMA.S\_oeis\_a359508.main}. \url{https://lefttosolve.com/p/oeis-a359508}.
+\bibitem{lts-count} \texttt{RoaringRagnar}, \emph{A359509}, Left to Solve, 29 November 2026, \texttt{OMA.S\_oeis\_a359509.main}. \url{https://lefttosolve.com/p/oeis-a359509}.
+\end{thebibliography}
+
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under \href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International (CC BY 4.0)}.
+\end{document}
