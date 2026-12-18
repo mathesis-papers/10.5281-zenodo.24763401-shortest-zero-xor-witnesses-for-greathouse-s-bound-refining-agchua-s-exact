@@ -1,6 +1,9 @@
 {
   "doi": "10.5281/zenodo.24763402",
-  "reading": {},
+  "reading": {
+    "en": "https://papers.trureturing.org/10.5281-zenodo.24763401-shortest-zero-xor-witnesses-for-greathouse-s-bound-refining-agchua-s-exact/en/",
+    "zh": "https://papers.trureturing.org/10.5281-zenodo.24763401-shortest-zero-xor-witnesses-for-greathouse-s-bound-refining-agchua-s-exact/zh/"
+  },
   "repository_url": "https://github.com/mathesis-papers/10.5281-zenodo.24763401-shortest-zero-xor-witnesses-for-greathouse-s-bound-refining-agchua-s-exact",
   "schema": "mathesis.materials.v1",
   "site_url": "https://papers.trureturing.org/10.5281-zenodo.24763401-shortest-zero-xor-witnesses-for-greathouse-s-bound-refining-agchua-s-exact/",
